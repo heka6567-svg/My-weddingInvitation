@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibrahim & Menna — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #58121f;
+      --burgundy-dark: #380812;
+      --burgundy-light: #7a1e30;
+      --cream: #f5efe6;
+      --cream-card: #fffdf9;
+      --gold: #b89658;
+      --gold-light: #dfc798;
+      --text-main: #3d121a;
+      --text-muted: #6e565a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* الإطار الجانبي العنابي المزخرف */
+    .lace-border-left,
+    .lace-border-right {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      z-index: 50;
+      pointer-events: none;
+      background-color: var(--burgundy);
+      background-image: radial-gradient(circle at 50% 10px, var(--cream) 4px, transparent 5px);
+      background-size: 18px 20px;
+    }
+
+    .lace-border-left {
+      left: 0;
+      border-right: 2px solid var(--gold);
+    }
+
+    .lace-border-right {
+      right: 0;
+      border-left: 2px solid var(--gold);
+    }
+
+    /* ==================== الظرف المنقوش بأربعة أجنحة وفراشة ==================== */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: #e9e0d3;
+      transition: opacity 0.9s ease 0.85s, visibility 0.9s ease 0.85s;
+    }
+
+    #envelope-overlay.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* أجنحة الظرف الأربعة المنقوشة بالورود */
+    .wing {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 0 45px rgba(20, 2, 6, 0.55), 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .wing::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.24;
+      background-image:
+        radial-gradient(circle at 22% 28%, #f7d6dc 2px, transparent 3px),
+        radial-gradient(circle at 75% 32%, #f7d6dc 2.5px, transparent 3.5px),
+        radial-gradient(circle at 48% 65%, #f7d6dc 2px, transparent 3px),
+        radial-gradient(circle at 25% 28%, rgba(255, 220, 228, 0.45) 0%, transparent 22%),
+        radial-gradient(circle at 72% 35%, rgba(255, 220, 228, 0.4) 0%, transparent 25%),
+        radial-gradient(circle at 50% 72%, rgba(255, 220, 228, 0.35) 0%, transparent 24%);
+      pointer-events: none;
+    }
+
+    /* الجناح العلوي */
+    .wing-top {
+      top: 0;
+      left: 0;
+      background: linear-gradient(180deg, #691727 0%, #4b0d19 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 48%);
+      z-index: 4;
+    }
+
+    /* الجناح السفلي */
+    .wing-bottom {
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(0deg, #621423 0%, #410914 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 3;
+    }
+
+    /* الجناح الأيسر */
+    .wing-left {
+      top: 0;
+      left: 0;
+      background: linear-gradient(90deg, #5e1322 0%, #3d0812 100%);
+      clip-path: polygon(0 0, 48% 48%, 0 100%);
+      z-index: 2;
+    }
+
+    /* الجناح الأيمن */
+    .wing-right {
+      top: 0;
+      right: 0;
+      background: linear-gradient(270deg, #5e1322 0%, #3d0812 100%);
+      clip-path: polygon(100% 0, 100% 100%, 52% 48%);
+      z-index: 2;
+    }
+
+    /* حركة فتح الأجنحة للخارج عند الضغط */
+    #envelope-overlay.opening .wing-top {
+      transform: translateY(-65%) scale(1.06);
+    }
+
+    #envelope-overlay.opening .wing-bottom {
+      transform: translateY(65%) scale(1.06);
+    }
+
+    #envelope-overlay.opening .wing-left {
+      transform: translateX(-65%) scale(1.06);
+    }
+
+    #envelope-overlay.opening .wing-right {
+      transform: translateX(65%) scale(1.06);
+    }
+
+    /* نص الدعوة في منتصف الظرف قبل الفتح */
+    .env-center-badge {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: rgba(56, 8, 18, 0.78);
+      border: 1px solid rgba(223, 199, 152, 0.65);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    #envelope-overlay.opening .env-center-badge {
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+    }
+
+    .env-pre {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .env-names {
+      font-family: 'Alex Brush', cursive;
+      font-size: 3rem;
+      color: #fff8ee;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .env-tap {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      color: #f4e6d2;
+    }
+
+    /* الفراشة التي تخرج وتحلّق عند الفتح */
+    .reveal-butterfly {
+      position: fixed;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%) scale(0.4);
+      z-index: 10000;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .butterfly-svg {
+      width: 110px;
+      height: 110px;
+      filter: drop-shadow(0 10px 20px rgba(88, 18, 31, 0.25));
+    }
+
+    .wing-l, .wing-r {
+      transform-box: fill-box;
+    }
+
+    .wing-l {
+      transform-origin: right center;
+      animation: flapLeft 0.34s ease-in-out infinite alternate;
+    }
+
+    .wing-r {
+      transform-origin: left center;
+      animation: flapRight 0.34s ease-in-out infinite alternate;
+    }
+
+    #envelope-overlay.opening .reveal-butterfly {
+      animation: butterflyFlyOut 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* فراشة هادئة مستقرة أعلى الصفحة بعد الفتح */
+    .ambient-butterfly {
+      display: inline-block;
+      margin: 6px auto 2px;
+      animation: gentleHover 3.4s ease-in-out infinite;
+    }
+
+    .ambient-butterfly .wing-l {
+      animation-duration: 0.45s;
+    }
+
+    .ambient-butterfly .wing-r {
+      animation-duration: 0.45s;
+    }
+
+    /* ==================== محتوى الصفحة ==================== */
+    .page-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 28px 60px;
+      position: relative;
+      text-align: center;
+    }
+
+    .corner-ribbon {
+      position: absolute;
+      top: 0;
+      left: 18px;
+      width: 130px;
+      height: 130px;
+      background: linear-gradient(135deg, var(--burgundy) 50%, transparent 50%);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .corner-flowers {
+      position: absolute;
+      top: 14px;
+      right: 26px;
+      font-size: 2.3rem;
+      pointer-events: none;
+    }
+
+    .hero-invite-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--burgundy-dark);
+      max-width: 440px;
+      margin: 14px auto 12px;
+      line-height: 1.5;
+    }
+
+    .diamond-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px auto;
+      max-width: 340px;
+    }
+
+    .diamond-divider::before,
+    .diamond-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .diamond-divider span {
+      width: 8px;
+      height: 8px;
+      background: var(--burgundy);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    .names-block {
+      margin: 18px 0 10px;
+    }
+
+    .script-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: 4.3rem;
+      color: var(--burgundy);
+      line-height: 1.05;
+    }
+
+    .role-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin: 2px 0 10px;
+      text-transform: uppercase;
+    }
+
+    .amp-symbol {
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--burgundy-dark);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .section-heading::before,
+    .section-heading::after {
+      content: "";
+      width: 28px;
+      height: 1.5px;
+      background: var(--burgundy);
+    }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 12px;
+      margin: 16px auto 10px;
+    }
+
+    .collage-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .photo-frame {
+      border: 2.5px solid var(--burgundy);
+      outline: 1.5px solid var(--gold);
+      outline-offset: -6px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #efe7dc;
+      position: relative;
+    }
+
+    .photo-frame.small {
+      height: 175px;
+    }
+
+    .photo-frame.tall {
+      height: 362px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 10px;
+    }
+
+    .event-intro {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+
+    .event-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      margin: 6px 0 12px;
+    }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .date-day-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      padding: 0 14px;
+      border-left: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+    }
+
+    .countdown-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 22px;
+      padding: 24px 16px;
+      box-shadow: 0 10px 30px rgba(88, 18, 31, 0.06);
+      margin: 12px 0;
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .cd-unit {
+      min-width: 64px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      line-height: 1;
+    }
+
+    .cd-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .cd-colon {
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      margin: 4px 0;
+    }
+
+    .venue-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .map-box {
+      border: 2px solid var(--burgundy);
+      border-radius: 18px;
+      overflow: hidden;
+      height: 210px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(88, 18, 31, 0.1);
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .burgundy-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 360px;
+      background: var(--burgundy);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      padding: 15px 24px;
+      border-radius: 50px;
+      border: 1.5px solid var(--gold);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .burgundy-btn:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-2px);
+    }
+
+    .gift-card {
+      background: var(--cream-card);
+      border: 2px solid var(--burgundy);
+      outline: 1.5px solid var(--gold);
+      outline-offset: -7px;
+      border-radius: 24px;
+      padding: 28px 20px;
+    }
+
+    .arabic-note {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      font-size: 0.92rem;
+      color: var(--burgundy);
+      background: #f5ebe0;
+      padding: 8px 16px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .qr-frame {
+      width: 175px;
+      height: 175px;
+      margin: 14px auto;
+      padding: 10px;
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .ipa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      padding: 8px 16px;
+      margin-top: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--burgundy-dark);
+    }
+
+    .copy-mini {
+      background: var(--burgundy);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .rsvp-box {
+      background: var(--cream-card);
+      border: 2px solid var(--burgundy);
+      outline: 1.5px solid var(--gold);
+      outline-offset: -7px;
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: left;
+    }
+
+    .rsvp-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .rsvp-input,
+    .rsvp-select,
+    .rsvp-textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #dfd3c3;
+      background: #faf7f2;
+      font-family: 'Montserrat', 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .rsvp-input:focus,
+    .rsvp-select:focus,
+    .rsvp-textarea:focus {
+      border-color: var(--burgundy);
+      background: #fff;
+    }
+
+    .wishes-list {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wish-item {
+      background: #faf6f0;
+      border-left: 3px solid var(--burgundy);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: 'Montserrat', 'Cairo', sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .wish-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      margin-bottom: 4px;
+    }
+
+    footer {
+      margin-top: 36px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--burgundy);
+    }
+
+    @keyframes flapLeft {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(46deg); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(-46deg); }
+    }
+
+    @keyframes butterflyFlyOut {
+      0% {
+        opacity: 0;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%) scale(0.45);
+      }
+      22% {
+        opacity: 1;
+        left: 50%;
+        top: 48%;
+        transform: translate(-50%, -50%) scale(1.08);
+      }
+      65% {
+        opacity: 1;
+        left: 56%;
+        top: 24%;
+        transform: translate(-50%, -50%) scale(1.02) rotate(12deg);
+      }
+      100% {
+        opacity: 0;
+        left: 50%;
+        top: 12%;
+        transform: translate(-50%, -50%) scale(0.75) rotate(-6deg);
+      }
+    }
+
+    @keyframes gentleHover {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    @media (max-width: 480px) {
+      .script-name { font-size: 3.5rem; }
+      .env-names { font-size: 2.55rem; }
+      .photo-frame.small { height: 145px; }
+      .photo-frame.tall { height: 302px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الإطار الجانبي المزخرف -->
+  <div class="lace-border-left"></div>
+  <div class="lace-border-right"></div>
+
+  <!-- ظرف البداية المنقوش بأربعة أجنحة وفراشة -->
+  <div id="envelope-overlay" onclick="openEnvelope()">
+    <div class="wing wing-top"></div>
+    <div class="wing wing-bottom"></div>
+    <div class="wing wing-left"></div>
+    <div class="wing wing-right"></div>
+
+    <div class="env-center-badge">
+      <div class="env-pre">Wedding Invitation</div>
+      <div class="env-names">Ibrahim &amp; Menna</div>
+      <div class="env-tap">Tap to open • اضغط لفتح الدعوة</div>
+    </div>
+
+    <div class="reveal-butterfly" aria-hidden="true">
+      <svg class="butterfly-svg" viewBox="0 0 120 120" fill="none">
+        <g class="wing-l">
+          <path d="M58 56 C35 22, 8 28, 16 54 C20 66, 40 65, 58 60 Z" fill="#f7cfd6" stroke="#b89658" stroke-width="2.2"/>
+          <path d="M58 62 C36 62, 18 78, 28 94 C36 104, 52 84, 58 66 Z" fill="#eec0c9" stroke="#b89658" stroke-width="2"/>
+          <circle cx="30" cy="44" r="4" fill="#fff8f5" opacity="0.8"/>
+        </g>
+        <g class="wing-r">
+          <path d="M62 56 C85 22, 112 28, 104 54 C100 66, 80 65, 62 60 Z" fill="#f7cfd6" stroke="#b89658" stroke-width="2.2"/>
+          <path d="M62 62 C84 62, 102 78, 92 94 C84 104, 68 84, 62 66 Z" fill="#eec0c9" stroke="#b89658" stroke-width="2"/>
+          <circle cx="90" cy="44" r="4" fill="#fff8f5" opacity="0.8"/>
+        </g>
+        <ellipse cx="60" cy="60" rx="3.2" ry="18" fill="#58121f"/>
+        <path d="M58 43 Q50 32 45 34" stroke="#58121f" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M62 43 Q70 32 75 34" stroke="#58121f" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- محتوى الدعوة -->
+  <div class="page-wrapper">
+    <div class="corner-ribbon"></div>
+    <div class="corner-flowers">🥀🌿</div>
+
+    <!-- فراشة لطيفة أعلى الدعوة -->
+    <div class="ambient-butterfly" aria-hidden="true">
+      <svg width="58" height="58" viewBox="0 0 120 120" fill="none">
+        <g class="wing-l">
+          <path d="M58 56 C35 22, 8 28, 16 54 C20 66, 40 65, 58 60 Z" fill="#f5c6cf" stroke="#b89658" stroke-width="2.5"/>
+          <path d="M58 62 C36 62, 18 78, 28 94 C36 104, 52 84, 58 66 Z" fill="#ebb5c0" stroke="#b89658" stroke-width="2.2"/>
+        </g>
+        <g class="wing-r">
+          <path d="M62 56 C85 22, 112 28, 104 54 C100 66, 80 65, 62 60 Z" fill="#f5c6cf" stroke="#b89658" stroke-width="2.5"/>
+          <path d="M62 62 C84 62, 102 78, 92 94 C84 104, 68 84, 62 66 Z" fill="#ebb5c0" stroke="#b89658" stroke-width="2.2"/>
+        </g>
+        <ellipse cx="60" cy="60" rx="3.2" ry="18" fill="#58121f"/>
+        <path d="M58 43 Q50 32 45 34" stroke="#58121f" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M62 43 Q70 32 75 34" stroke="#58121f" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <p class="hero-invite-text">
+      We would love to have you with us as we celebrate the beginning of our forever.
+    </p>
+
+    <div class="diamond-divider"><span></span></div>
+
+    <!-- الأسماء -->
+    <div class="names-block">
+      <div class="script-name">Ibrahim</div>
+      <div class="role-label">GROOM</div>
+      <div class="amp-symbol">&amp;</div>
+      <div class="script-name">Menna</div>
+      <div class="role-label">BRIDE</div>
+    </div>
+
+    <div class="diamond-divider"><span></span></div>
+
+    <!-- معرض الصور -->
+    <section>
+      <h2 class="section-heading">PHOTO GALLERY</h2>
+      <div class="collage-grid">
+        <div class="collage-left">
+          <div class="photo-frame small">
+            <img src="photo1.jpg" alt="Ibrahim and Menna 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="photo-fallback" style="display:none;">photo1.jpg</div>
+          </div>
+          <div class="photo-frame small">
+            <img src="photo2.jpg" alt="Ibrahim and Menna 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="photo-fallback" style="display:none;">photo2.jpg</div>
+          </div>
+        </div>
+        <div class="photo-frame tall">
+          <img src="photo3.jpg" alt="Ibrahim and Menna 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="photo-fallback" style="display:none;">photo3.jpg</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="diamond-divider"><span></span></div>
+
+    <!-- الموعد والتاريخ -->
+    <section>
+      <p class="event-intro">THE WEDDING CELEBRATION WILL TAKE PLACE AT</p>
+      <div class="event-time">8:00 PM</div>
+      <div class="date-row">
+        <div>MARCH<br>2027</div>
+        <div class="date-day-num">30</div>
+        <div>TUESDAY</div>
+      </div>
+    </section>
+
+    <div class="diamond-divider"><span></span></div>
+
+    <!-- العد التنازلي -->
+    <section class="countdown-card">
+      <h2 class="section-heading" style="margin-bottom: 6px;">COUNTDOWN</h2>
+      <div class="countdown-row">
+        <div class="cd-unit">
+          <div class="cd-num" id="days">00</div>
+          <div class="cd-label">DAYS</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="hours">00</div>
+          <div class="cd-label">HOURS</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="minutes">00</div>
+          <div class="cd-label">MINUTES</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="seconds">00</div>
+          <div class="cd-label">SECONDS</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="diamond-divider"><span></span></div>
+
+    <!-- المكان والخريطة -->
+    <section>
+      <h2 class="section-heading">LOCATION</h2>
+      <div class="venue-name">Damas Hall</div>
+      <div class="venue-sub">قاعة داماس — We can't wait to see you there</div>
+
+      <div class="map-box">
+        <iframe
+          src="https://maps.google.com/maps?q=Damas%20Hall&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <a href="https://maps.app.goo.gl/u43wtjgWL94BSdFt6" target="_blank" rel="noopener noreferrer" class="burgundy-btn">
+        OPEN IN GOOGLE MAPS
+      </a>
+    </section>
+
+    <div class="diamond-divider"><span></span></div>
+
+    <!-- قسم النقطة إنستا باي -->
+    <section class="gift-card">
+      <h2 class="section-heading" style="margin-bottom: 10px;">DIGITAL GIFT</h2>
+      <div class="arabic-note">عشان الزحمة في القاعة.. خليناهالك ديجيتال 😂💸</div>
+      <p style="font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: var(--text-muted); max-width: 420px; margin: 0 auto;">
+        Your presence is our greatest gift, and if you'd like to send a wedding blessing via InstaPay:
+      </p>
+
+      <div class="qr-frame">
+        <img src="instapay-QR.jpg" alt="InstaPay QR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-fallback" style="display:none;">instapay-QR.jpg</div>
+      </div>
+
+      <div>
+        <a href="https://ipn.eg/S/ibrahemahmedd0/instapay/84G1sk اضغط الرابط لارسال نقود الي ibrahemahmedd0@instapay Powered by InstaPay" target="_blank" rel="noopener noreferrer" class="burgundy-btn">
+          SEND VIA INSTAPAY
+        </a>
+      </div>
+
+      <div class="ipa-pill">
+        <span id="ipa-handle">ibrahemahmedd0@instapay</span>
+        <button type="button" class="copy-mini" onclick="copyIPA()">Copy</button>
+      </div>
+    </section>
+
+    <div class="diamond-divider"><span></span></div>
+
+    <!-- RSVP & Wishes -->
+    <section class="rsvp-box">
+      <h2 class="section-heading">RSVP</h2>
+      <p class="rsvp-sub">PLEASE CONFIRM YOUR ATTENDANCE</p>
+
+      <form onsubmit="handleRSVP(event)">
+        <input type="text" id="guestName" class="rsvp-input" placeholder="Your Name / الاسم الكريم" required />
+
+        <select id="guestStatus" class="rsvp-select" required>
+          <option value="Attending 🎉">Joyfully Attending 🎉</option>
+          <option value="Attending with Family 👨‍👩‍👧‍👦">Attending with Family 👨‍👩‍👧‍👦</option>
+          <option value="Sending Wishes 💐">Regretfully Decline, Sending Love 💐</option>
+        </select>
+
+        <textarea id="guestWish" class="rsvp-textarea" rows="3" placeholder="Leave a message for Ibrahim & Menna..." required></textarea>
+
+        <div style="text-align: center;">
+          <button type="submit" class="burgundy-btn">SEND RSVP</button>
+        </div>
+      </form>
+
+      <div class="wishes-list" id="wishesList">
+        <div class="wish-item">
+          <div class="wish-top">
+            <span>Family &amp; Friends</span>
+            <span>Attending 🎉</span>
+          </div>
+          <div>Wishing Ibrahim &amp; Menna a lifetime filled with love, laughter, and endless happiness! ❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Forever &amp; Always — <strong>Ibrahim &amp; Menna</strong></p>
+      <p style="font-size: 0.9rem; color: var(--text-muted);">30 . 03 . 2027 • Damas Hall</p>
+    </footer>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      const overlay = document.getElementById('envelope-overlay');
+      if (!overlay || overlay.classList.contains('opening')) return;
+      overlay.classList.add('opening');
+      setTimeout(() => {
+        overlay.classList.add('done');
+      }, 1750);
+    }
+
+    const targetDate = new Date('March 30, 2027 20:00:00').getTime();
+
+    function refreshCountdown() {
+      const now = new Date().getTime();
+      const gap = targetDate - now;
+
+      if (gap <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const d = Math.floor(gap / (1000 * 60 * 60 * 24));
+      const h = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((gap % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    setInterval(refreshCountdown, 1000);
+    refreshCountdown();
+
+    function copyIPA() {
+      const text = document.getElementById('ipa-handle').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('Copied: ' + text);
+        }).catch(() => {
+          alert('InstaPay IPA: ' + text);
+        });
+      } else {
+        alert('InstaPay IPA: ' + text);
+      }
+    }
+
+    const WISH_KEY = 'ibrahim_menna_burgundy_rsvp';
+
+    function loadWishes() {
+      try {
+        const list = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+        const container = document.getElementById('wishesList');
+        list.forEach(item => {
+          container.prepend(buildWishCard(item));
+        });
+      } catch (e) {}
+    }
+
+    function buildWishCard(item) {
+      const div = document.createElement('div');
+      div.className = 'wish-item';
+      div.innerHTML = `
+        <div class="wish-top">
+          <span>${safeText(item.name)}</span>
+          <span>${safeText(item.status)}</span>
+        </div>
+        <div>${safeText(item.wish)}</div>
+      `;
+      return div;
+    }
+
+    function handleRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const status = document.getElementById('guestStatus').value;
+      const wish = document.getElementById('guestWish').value.trim();
+      if (!name || !wish) return;
+
+      const entry = { name, status, wish };
+      try {
+        const list = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+        list.push(entry);
+        localStorage.setItem(WISH_KEY, JSON.stringify(list));
+      } catch (e) {}
+
+      document.getElementById('wishesList').prepend(buildWishCard(entry));
+      e.target.reset();
+      alert('Thank you ' + name + '! Your RSVP has been recorded ❤️');
+    }
+
+    function safeText(str) {
+      return str.replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    loadWishes();
+  </script>
+</body>
+</html>
